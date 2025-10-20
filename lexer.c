@@ -64,6 +64,15 @@ bool isValidIdentifier(char* str){
             str[0]!='9' && str[0]!= '1' && !isDelimiter(str[0]));
 }
 
+char* getSubstring(char* str, int start, int end){
+    int length = strlen(str);
+    int sublength = end - start + 1;
+    char* subStr = (char*)malloc((sublength + 1) * sizeof(char));
+    strncpy(subStr, str + start, sublength);
+    subStr[sublength] = '\0';
+    return subStr;
+}
+
 bool isInteger(char* str){
     if(str == NULL || *str=='\0'){
         return false;
