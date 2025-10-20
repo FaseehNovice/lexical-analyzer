@@ -87,6 +87,49 @@ bool isInteger(char* str){
 }
 
 void lexicalAnalyzer(char* input){
+    int left = 0, right = 0;
+    int len = strlen(input);
+
+    while(right<=len && left<=right){
+
+        if(!isDelimiter(input[right]))
+            right++;
+
+
+        if(isDelimiter(input[right]) && left == right){
+            if (isOperator(input[right]))
+                printf("Token: Operator, Value: %c\n",
+                       input[right]);
+            right++;
+            left = right;
+        }
+
+        else if (isDelimiter(input[right]) && left != right
+                 || (right == len && left != right)) {
+            char* subStr
+                = getSubstring(input, left, right - 1);
+
+            if (isKeyword(subStr))
+                printf("Token: Keyword, Value: %s\n",
+                       subStr);
+
+            else if (isInteger(subStr))
+                printf("Token: Integer, Value: %s\n",
+                       subStr);
+
+            else if (isValidIdentifier(subStr)
+                     && !isDelimiter(input[right - 1]))
+                printf("Token: Identifier, Value: %s\n",
+                       subStr);
+
+            else if (!isValidIdentifier(subStr)
+                     && !isDelimiter(input[right - 1]))
+                printf("Token: Unidentified, Value: %s\n",
+                       subStr);
+            left = right;
+
+        }
+    }
 
 }
 
