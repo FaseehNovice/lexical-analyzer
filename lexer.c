@@ -46,7 +46,7 @@ bool isKeyword(char* str){
                                 "int",      "long",     "register", "return",
                                 "short",    "signed",   "sizeof",   "static",
                                 "struct",   "switch",   "typedef",  "union",
-                                "unsigned", "void",     "volatile", "while" 
+                                "unsigned", "void",     "volatile", "while"
                             };
 
     for(int i = 0 ; i < sizeof(keywords) / sizeof(keywords[0]); i++){
@@ -56,6 +56,18 @@ bool isKeyword(char* str){
     }
     return false;
 }
+
+bool isInteger(char* str){
+    if(str == NULL || *str=='\0'){
+        return false;
+    }
+
+    int i = 0 ;
+    while(isdigit(str[i++]));
+
+    return str[i] == '\0';
+}
+
 
 int main(void){
     printf("Compiled on %s at %s",__DATE__,__TIME__);
