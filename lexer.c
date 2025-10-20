@@ -23,6 +23,8 @@ collective meaning in the grammar of programming lang.
 #include<string.h>
 #include<ctype.h>
 
+#define MAX_LENGTH 100
+
 bool isDelimiter(char chr){
     return  (  chr == ' ' || chr == '+' || chr == '-'
             || chr == '*' || chr == '/' || chr == ','
@@ -84,10 +86,24 @@ bool isInteger(char* str){
     return str[i] == '\0';
 }
 
+void lexicalAnalyzer(char* input){
+
+}
+
 
 int main(void){
     printf("Compiled on %s at %s",__DATE__,__TIME__);
     printf("------------------------------------\n");
 
+    char lex_input[MAX_LENGTH] = "a + b = c";
+    printf("For Expression \"%s\":\n",lex_input);
+    lexicalAnalyzer(lex_input);
+    printf('\n');
 
+
+    char lex_input2[MAX_LENGTH] = "int x=ab+bc+30+switch+ 0y ";
+    printf("For Expression \"%s\":\n", lex_input2);
+    lexicalAnalyzer(lex_input2);
+
+    exit(EXIT_SUCCESS);
 }
