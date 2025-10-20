@@ -57,6 +57,13 @@ bool isKeyword(char* str){
     return false;
 }
 
+bool isValidIdentifier(char* str){
+    return(str[0]!='0' && str[0]!= '1' && str[0] != '2' &&
+            str[0]!='3' && str[0]!= '4' && str[0] != '5' &&
+            str[0]!='6' && str[0]!= '7' && str[0] != '8' &&
+            str[0]!='9' && str[0]!= '1' && !isDelimiter(str[0]));
+}
+
 bool isInteger(char* str){
     if(str == NULL || *str=='\0'){
         return false;
