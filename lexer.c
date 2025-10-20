@@ -67,7 +67,7 @@ bool isValidIdentifier(char* str){
 }
 
 char* getSubstring(char* str, int start, int end){
-    int length = strlen(str);
+
     int sublength = end - start + 1;
     char* subStr = (char*)malloc((sublength + 1) * sizeof(char));
     strncpy(subStr, str + start, sublength);
@@ -104,7 +104,7 @@ void lexicalAnalyzer(char* input){
             left = right;
         }
 
-        else if (isDelimiter(input[right]) && left != right
+        else if ((isDelimiter(input[right]) && left != right)
                  || (right == len && left != right)) {
             char* subStr
                 = getSubstring(input, left, right - 1);
@@ -141,7 +141,7 @@ int main(void){
     char lex_input[MAX_LENGTH] = "a + b = c";
     printf("For Expression \"%s\":\n",lex_input);
     lexicalAnalyzer(lex_input);
-    printf('\n');
+    printf("\n");
 
 
     char lex_input2[MAX_LENGTH] = "int x=ab+bc+30+switch+ 0y ";
