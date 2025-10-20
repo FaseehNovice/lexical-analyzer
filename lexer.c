@@ -1,0 +1,65 @@
+/*
+* Name: lexer.c
+* Purpose: a lexical Analyzer in C
+* Author: Faseeh-Ur-Rehman
+
+----------Lexical Analyzer-----------------
+Lexical Analysis is the first phase of compilation.
+Lexer breaks the code into tokens -> smallest individual unit in programming
+We parse the input sting, removing the whitespaces.
+The syntax is not checked the main focus is to break down the code into small tokens
+*/
+
+/*
+A lexical token is a sequence of characters with a
+collective meaning in the grammar of programming lang.
+
+*/
+
+
+#include<stdio.h>
+#include<stdlib.h>
+#include<stdbool.h>
+#include<string.h>
+#include<ctype.h>
+
+bool isDelimiter(char chr){
+    return  (  chr == ' ' || chr == '+' || chr == '-'
+            || chr == '*' || chr == '/' || chr == ','
+            || chr == ';' || chr == '%' || chr == '>'
+            || chr == '<' || chr == '(' || chr == ')'
+            || chr == '{' || chr == '}' || chr == '['
+            || chr == ']' || chr == '=' );
+}
+
+bool isOperator(char ch){
+    return  ( ch == '+' || ch == '-' || ch == '/'
+            ||ch == '*' || ch == '%' || ch == '>'
+            ||ch == '<' || ch == '=');
+}
+
+bool isKeyword(char* str){
+    const char* keywords[] = { "auto",     "break",    "case",     "char",
+                                "const",    "continue", "default",  "do",
+                                "double",   "else",     "enum",     "extern",
+                                "float",    "for",      "goto",     "if",
+                                "int",      "long",     "register", "return",
+                                "short",    "signed",   "sizeof",   "static",
+                                "struct",   "switch",   "typedef",  "union",
+                                "unsigned", "void",     "volatile", "while" 
+                            };
+
+    for(int i = 0 ; i < sizeof(keywords) / sizeof(keywords[0]); i++){
+        if(!strcmp(str,keywords[i])){
+            return true;
+        }
+    }
+    return false;
+}
+
+int main(void){
+    printf("Compiled on %s at %s",__DATE__,__TIME__);
+    printf("------------------------------------\n");
+
+
+}
