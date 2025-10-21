@@ -25,6 +25,7 @@ collective meaning in the grammar of programming lang.
 
 #define MAX_LENGTH 100
 
+
 bool isDelimiter(char chr){
     return  (  chr == ' ' || chr == '+' || chr == '-'
             || chr == '*' || chr == '/' || chr == ','
@@ -51,6 +52,7 @@ bool isKeyword(char* str){
                                 "unsigned", "void",     "volatile", "while"
                             };
 
+    // compares keywords array elements to str
     for(int i = 0 ; i < sizeof(keywords) / sizeof(keywords[0]); i++){
         if(!strcmp(str,keywords[i])){
             return true;
@@ -59,6 +61,7 @@ bool isKeyword(char* str){
     return false;
 }
 
+// checks if an identifier is valid or not(shudn't start with a number or a Delimiter)
 bool isValidIdentifier(char* str){
     return(str[0]!='0' && str[0]!= '1' && str[0] != '2' &&
             str[0]!='3' && str[0]!= '4' && str[0] != '5' &&
@@ -66,6 +69,7 @@ bool isValidIdentifier(char* str){
             str[0]!='9' && str[0]!= '1' && !isDelimiter(str[0]));
 }
 
+// returns the string's portion from start to end
 char* getSubstring(char* str, int start, int end){
 
     int sublength = end - start + 1;
@@ -86,16 +90,19 @@ bool isInteger(char* str){
     return str[i] == '\0';
 }
 
+// main lexer function that prints the identity of token
 void lexicalAnalyzer(char* input){
     int left = 0, right = 0;
     int len = strlen(input);
 
     while(right<=len && left<=right){
 
+        //right moves till it meets a delimiter
         if(!isDelimiter(input[right]))
             right++;
 
 
+        // The next portion of codes are only executed if right meets a delimiter
         if(isDelimiter(input[right]) && left == right){
             if (isOperator(input[right]))
                 printf("Token: Operator, Value: %c\n",
@@ -103,7 +110,7 @@ void lexicalAnalyzer(char* input){
             right++;
             left = right;
         }
-
+        // left = right ? when a token is identified to move the window to next part of string
         else if ((isDelimiter(input[right]) && left != right)
                  || (right == len && left != right)) {
             char* subStr
