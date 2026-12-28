@@ -85,7 +85,7 @@ bool isInteger(char* str){
     }
 
     int i = 0 ;
-    while(isdigit(str[i++]));
+    while(isdigit((unsigned char)str[i])) i++;
 
     return str[i] == '\0';
 }
